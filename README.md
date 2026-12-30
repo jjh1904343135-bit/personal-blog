@@ -20,6 +20,20 @@ npm run docs:preview
 
 开发与预览服务只监听本机，不要将其用作公网服务。当前通过 `overrides` 固定已修补的 Vite 6.4.4 与 simple-git 4.0.2，已验证构建及后台兼容性。依赖审计仍有灰色元数据解析与旧 Decap 校验库的中低风险上游告警，尚非零告警；不要对公开网络暴露开发服务或写作后台，也不要盲目执行 `npm audit fix --force` 降级解析器。
 
+## 导入 llm-notes 学习笔记
+
+```bash
+node scripts/import-notes.js <llm-notes 本地路径>
+```
+
+脚本把 Obsidian 笔记转换成博客文章：双链改为站内链接、复制配图、补全摘要与阅读时长，并报告失效的链接、标题和图片。哪篇笔记进哪个栏目由 `scripts/notes-map.js` 决定，系列与阅读顺序由 `docs/series.js` 决定。重新运行会覆盖 `docs/` 中对应的导入文件。
+
+线上文章以数据库为准，首次导入通过 `netlify/database/migrations/20261230000000_import_llm_notes.sql` 写入，部署时自动执行一次，遇到同栏目同网址的文章会跳过。**迁移上线后不要再修改这个文件**：以后修改单篇笔记请用 `/write`；批量新增时加 `--sql <更晚的时间戳>_说明.sql` 生成新的迁移，已有文章不会被更新。
+
+## 刷题页
+
+`/practice` 是纯前端页面，题单与推荐规则在 `docs/practice.js`。访客的进度和笔记只保存在各自浏览器的 localStorage 中，可导出、导入 JSON，不经过服务器。站内写了某道题的讲解后，在 `articles` 里加一行即可显示入口。
+
 ## 使用 Gemini 生成文章配图
 
 复制环境变量模板并填写自己的密钥（`.env` 已被 Git 忽略）：

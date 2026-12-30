@@ -2,6 +2,10 @@
 title: 部署
 description: Docker、CI/CD 与云端部署实践。
 isIndex: true
+aside: false
+lastUpdated: false
+prev: false
+next: false
 ---
 
 # 部署

@@ -130,6 +130,14 @@ components:
 
 # Design System: ok俎的个人博客
 
+> **公开站点以本节为准（2026-12 改版）。** 下文和上方 frontmatter 中带 public 的旧数值已停用，private 部分仍然有效。
+>
+> - **配色**取自首页插画：灰蓝的墙、贴纸的奶白边、云朵蓝。变量定义在 `docs/public/shared.css`，默认深色，可切换浅色。
+> - **标题字体**是站酷快乐体的子集（`docs/public/fonts/`，OFL 许可），只用于首页、栏目页和关于页的标题；正文使用系统中文字体，不再请求 Google Fonts。新增标题文字若含子集外的字，会回退到系统字体，需要重新生成子集。
+> - **首页**：插画完整展示，标题写在墙面上。有系列的栏目放大并列出系列，其余栏目收成一行。
+> - **文章**按 `docs/series.js` 的系列与顺序组织，页面显示当前是第几篇、同系列目录和前后篇。
+> - **两套渲染**：VitePress 静态页用 `theme/style.css`，线上文章页用 `docs/public/remote-content.css`；颜色、系列目录和搜索框共用 `shared.css`，Markdown 规则共用 `docs/markdown.js`。改一边时检查另一边。
+
 ## Overview
 
 **Creative North Star: "既有深色、蓝色与卡通头像身份"**

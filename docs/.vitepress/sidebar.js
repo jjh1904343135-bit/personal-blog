@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { categories } from '../categories.js'
+import { groupPosts } from '../series.js'
 
 const docsRoot = fileURLToPath(new URL('../', import.meta.url))
 
@@ -38,13 +39,13 @@ function categoryItems(category) {
     .map(({ text, link }) => ({ text, link }))
 }
 
-export const sidebar = Object.fromEntries(categories.map((category) => [
-  category.path,
-  [{
-    text: category.name,
-    items: [
-      { text: '专题首页', link: category.path },
-      ...categoryItems(category)
-    ]
-  }]
-]))
+// 系列按阅读顺序分组，默认收起；VitePress 会自动展开当前文章所在的一组。
+export const sidebar = Object.fromEntries(categories.map((category) => {
+  const { groups, singles } = groupPosts(category.key, categoryItems(category).map((item) => ({ ...item, url: item.link })))
+  const items = (posts) => posts.map(({ text, link }) => ({ text, link }))
+  return [category.path, [
+    { text: category.name, items: [{ text: '栏目首页', link: category.path }, ...(groups.length ? [] : items(singles))] },
+    ...groups.map((group) => ({ text: group.name, collapsed: true, items: items(group.posts) })),
+    ...(groups.length && singles.length ? [{ text: '单篇', collapsed: true, items: items(singles) }] : [])
+  ]]
+}))

@@ -2,6 +2,10 @@
 title: 算法
 description: 数据结构、经典题型与解题方法复盘。
 isIndex: true
+aside: false
+lastUpdated: false
+prev: false
+next: false
 ---
 
 # 算法

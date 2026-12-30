@@ -5,6 +5,7 @@ private/admin/assets/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
 docs/public/write/
+docs/public/vendor/
 .env
 .env.*
 !.env.example

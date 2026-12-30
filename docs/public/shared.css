@@ -1,0 +1,47 @@
+/* 颜色取自首页插画：灰蓝的墙、贴纸的奶白边、云朵蓝、爱心红。静态页与线上页共用。 */
+@font-face { font-family: 'Okzu Display'; src: url('/fonts/okzu-display.woff2') format('woff2'); font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #f3f6f7; --surface: #ffffff; --sunken: #e6ecef; --line: #cfd9df;
+  --text: #1f2c37; --muted: #536370; --link: #27589f; --link-hover: #1a427d;
+  --code-bg: #e9eef1; --wall: #55687a; --cream: #f6f1e6;
+  --hl-key: #8a3b8f; --hl-str: #2f6b3c; --hl-num: #9a4a12; --hl-fn: #27589f; --hl-com: #5d6c78;
+  --display: 'Okzu Display', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --body: system-ui, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --mono: 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Microsoft YaHei', monospace;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #1d2731; --surface: #26323e; --sunken: #18212a; --line: #3a4957;
+  --text: #ecefec; --muted: #a9b7c2; --link: #9dc0f5; --link-hover: #c2d8fa;
+  --code-bg: #18212a;
+  --hl-key: #d6a5e0; --hl-str: #a3d3a0; --hl-num: #f0b688; --hl-fn: #9dc0f5; --hl-com: #8c9caa;
+}
+
+/* 栏目页的系列目录：左边是系列名，右边是按顺序排好的文章。静态页与线上页共用。 */
+.series { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2.4fr); gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.series .series-name { margin: 0; padding: 0; border: 0; font: 400 1.75rem/1.25 var(--display); letter-spacing: 0; color: var(--text); }
+.series .series-about { margin: 10px 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
+.series .series-items { list-style: none; margin: 0; padding: 0; }
+.series .series-items li { margin: 0; }
+.series .series-items a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 11px 12px; border-radius: 8px; color: var(--text); font-weight: 400; line-height: 1.6; text-decoration: none; }
+.series .series-items a:hover { background: var(--surface); color: var(--link); }
+.series .series-items small { color: var(--muted); font-size: .8125rem; line-height: 1.9; white-space: nowrap; }
+@media (max-width: 760px) {
+  .series { grid-template-columns: minmax(0, 1fr); padding: 32px 0; }
+  .series .series-items { margin: 0 -12px; }
+}
+
+/* 线上搜索框 */
+.search-dialog { width: min(680px, calc(100vw - 32px)); max-height: 76vh; margin: 10vh auto auto; padding: 0; overflow: hidden; border: 0; border-radius: 16px; background: var(--surface); color: var(--text); font-family: var(--body); box-shadow: 0 24px 70px rgb(0 0 0 / .35); }
+.search-dialog::backdrop { background: rgb(12 18 24 / .7); }
+.search-dialog form { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
+.search-dialog input { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: 0; background: transparent; color: inherit; font: 1.125rem var(--body); }
+.search-dialog button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: .9375rem var(--body); cursor: pointer; }
+.search-dialog button:hover { background: var(--sunken); color: var(--text); }
+.search-results { max-height: calc(76vh - 70px); overflow: auto; padding: 8px; }
+.search-results p { margin: 0; padding: 14px 12px; color: var(--muted); }
+.search-results a { display: grid; gap: 2px; padding: 12px; border-radius: 10px; color: inherit; text-decoration: none; line-height: 1.6; }
+.search-results a:is(:hover, :focus-visible) { background: var(--sunken); outline: 0; }
+.search-results :is(small, span) { color: var(--muted); font-size: .875rem; }
+.search-results mark { background: transparent; color: var(--link); font-weight: 700; }

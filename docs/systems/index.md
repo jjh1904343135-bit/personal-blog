@@ -2,6 +2,10 @@
 title: 系统
 description: 操作系统、计算机网络、Linux、并发与底层原理。
 isIndex: true
+aside: false
+lastUpdated: false
+prev: false
+next: false
 ---
 
 # 系统

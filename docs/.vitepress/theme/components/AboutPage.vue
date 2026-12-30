@@ -197,7 +197,6 @@ onBeforeUnmount(() => {
       <div ref="portrait" class="portrait-stage" :data-expression="expression" aria-label="根据鼠标方向展示原视频中的人物眼神和表情">
         <div class="portrait-halo"></div>
         <img v-for="state in expressionStates" :key="state" class="video-expression" :class="{ 'is-current': expression === state }" :src="`/images/about-expressions/${state}.webp`" :alt="state === 'neutral' ? '从原视频提取的俎嘉辉卡通人物' : ''" :aria-hidden="expression !== state" draggable="false">
-        <span class="gaze-tip">移动鼠标<br>看看我的表情 ↗</span>
       </div>
 
       <button
@@ -218,7 +217,6 @@ onBeforeUnmount(() => {
         <b>Stay curious.</b>
         <span>把不确定的想法，做成可靠的作品。</span>
       </div>
-      <div class="scroll-hint">点击票券，打开我的档案</div>
     </section>
 
     <Teleport to="body">
@@ -350,4 +348,20 @@ onBeforeUnmount(() => {
 }
 @media(max-width:420px){.folder-ticket{width:calc(50% - 19px);padding:10px 12px}.ticket-copy b{font-size:16px}.ticket-copy small{font-size:8px}.ticket-action{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.portrait-stage{transform:translateX(-50%)}}
+
+/* 与首页共用标题字体和墙面颜色 */
+.portfolio-hero{background:linear-gradient(#55687a,#3b4b5a)}
+.hero-grid,.portrait-halo{display:none}
+.hero-title>p{color:#f6f1e6;font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.4vw,2.25rem);letter-spacing:0}
+.hero-title h1{font-family:var(--display);font-weight:400;line-height:1.15;letter-spacing:0}
+.hero-title>span{font:.9375rem/1.5 var(--body);color:#f6f1e6}
+.hero-note b{font-family:var(--display);font-weight:400}
+.hero-note span,.nav-meta,.about-brand{font-family:var(--body)}
+.ticket-no{color:#bd4239;font-family:var(--display);font-weight:400;letter-spacing:0}
+.ticket-copy b{font-family:var(--display);font-weight:400;letter-spacing:0}
+.ticket-copy small{display:none}
+.ticket-action{font:.8125rem/1.4 var(--body)!important;color:#4d5a66}
+.folder-ticket:before,.folder-ticket:after{background:#4a5c6d}
+.ticket-action{display:none}
+@media(max-width:900px){.back-link{display:inline-flex;margin-left:auto}}
 </style>

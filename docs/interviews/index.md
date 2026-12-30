@@ -2,6 +2,10 @@
 title: 面经
 description: 记录亲历的面试过程、真实问题、回答复盘与经验总结。
 isIndex: true
+aside: false
+lastUpdated: false
+prev: false
+next: false
 ---
 
 # 面经

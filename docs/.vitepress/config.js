@@ -2,20 +2,24 @@ import { defineConfig } from 'vitepress'
 import { compression } from 'vite-plugin-compression2'
 import { categories } from '../categories.js'
 import { sidebar } from './sidebar.js'
+import { extendMarkdown, slugify } from '../markdown.js'
 
 export default defineConfig({
   lang: 'zh-CN',
   title: 'ok俎的个人博客',
   titleTemplate: ':title · ok俎的个人博客',
   description: '分享算法、Agent、真实面经、部署、系统基础与 Java 后端的个人技术博客',
-  appearance: 'force-dark',
+  appearance: 'dark',
   cleanUrls: true,
   lastUpdated: true,
   head: [
-    ['meta', { name: 'theme-color', content: '#151a23' }],
+    ['meta', { name: 'theme-color', content: '#1d2731' }],
     ['meta', { name: 'author', content: 'ok俎' }],
-    ['link', { rel: 'icon', type: 'image/png', href: '/images/okzu-avatar.png' }]
+    ['link', { rel: 'icon', type: 'image/png', href: '/images/okzu-avatar.png' }],
+    ['link', { rel: 'stylesheet', href: '/shared.css' }],
+    ...(process.env.VITE_CONTENT_MODE === 'remote' ? [['script', { type: 'module', src: '/remote-site.js' }]] : [])
   ],
+  markdown: { config: extendMarkdown, anchor: { slugify }, image: { lazyLoading: true } },
   vite: {
     server: {
       fs: {
@@ -56,6 +60,7 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       ...categories.map(({ name, path }) => ({ text: name, link: path })),
+      { text: '刷题', link: '/practice' },
       { text: '关于我', link: '/about' }
     ],
     sidebar,
@@ -79,7 +84,7 @@ export default defineConfig({
           searchOptions: { combineWith: 'AND' }
         },
         translations: {
-          button: { buttonText: '搜索文章', buttonAriaLabel: '搜索文章全文' },
+          button: { buttonText: '搜索', buttonAriaLabel: '搜索文章全文' },
           modal: {
             noResultsText: '没有找到相关文章，请换一个关键词',
             resetButtonTitle: '清除查询',

@@ -3,27 +3,31 @@ import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import { data as posts } from '../../../posts.data.js'
 import { categories } from '../../../categories.js'
-import StickerIcon from './StickerIcon.vue'
+import { groupPosts } from '../../../series.js'
 
 const props = defineProps({ category: { type: String, required: true } })
-const list = computed(() => posts.filter((post) => post.category === props.category))
+const current = computed(() => categories.find((item) => item.name === props.category))
+const grouped = computed(() => groupPosts(current.value.key, posts))
 const alternatives = computed(() => categories.filter((item) => item.name !== props.category && posts.some((post) => post.category === item.name)))
-const formatDate = (date) => new Intl.DateTimeFormat('zh-CN', {
-  year: 'numeric', month: '2-digit', day: '2-digit'
-}).format(new Date(date))
 </script>
 
 <template>
   <div class="category-article-list">
-    <p v-if="list.length" class="article-list-summary">共 {{ list.length }} 篇文章 · 按发布时间排序</p>
-    <a v-for="post in list" :key="post.url" :href="withBase(post.url)" class="category-article">
-      <div><h2>{{ post.title }}</h2><p>{{ post.description }}</p><div class="category-article-tags"><span v-for="tag in post.tags" :key="tag">{{ tag }}</span></div></div>
-      <div class="category-article-detail"><time :datetime="post.date">{{ formatDate(post.date) }}</time><span>{{ post.readingTime }}</span><strong>阅读全文 <StickerIcon name="arrow" /></strong></div>
-    </a>
-    <div v-if="!list.length" class="category-empty">
-      <h2>这个栏目暂未发布文章</h2>
-      <p>{{ category === '面经' ? '这里只收录亲身经历的面试复盘，发布后会在这里展示。你可以先看看其他技术栏目。' : '文章发布后会在这里展示。先从已有内容的栏目开始阅读吧。' }}</p>
-      <div class="empty-category-links"><a v-for="item in alternatives" :key="item.key" :href="withBase(item.path)">{{ item.name }}<StickerIcon name="arrow" /></a></div>
+    <section v-for="group in grouped.groups" :id="group.id" :key="group.id" class="series">
+      <div><h2 class="series-name">{{ group.name }}</h2><p class="series-about">{{ group.description }}</p></div>
+      <ol class="series-items">
+        <li v-for="post in group.posts" :key="post.url"><a :href="withBase(post.url)"><span>{{ post.title }}</span><small>{{ post.readingTime }}</small></a></li>
+      </ol>
+    </section>
+    <section v-if="grouped.singles.length" class="series">
+      <div><h2 class="series-name">{{ grouped.groups.length ? '单篇' : '全部文章' }}</h2></div>
+      <ul class="series-items is-loose">
+        <li v-for="post in grouped.singles" :key="post.url"><a :href="withBase(post.url)"><span>{{ post.title }}</span><small>{{ post.readingTime }}</small></a></li>
+      </ul>
+    </section>
+    <div v-if="!grouped.groups.length && !grouped.singles.length" class="category-empty">
+      <p>{{ category === '面经' ? '这里只放亲身经历的面试复盘，还没有发布。' : '这个栏目还没有文章。' }}可以先看看：</p>
+      <a v-for="item in alternatives" :key="item.key" :href="withBase(item.path)">{{ item.name }}</a>
     </div>
   </div>
 </template>

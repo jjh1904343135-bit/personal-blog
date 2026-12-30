@@ -77,5 +77,5 @@ export function createNoteEditor({ element, onChange, onSelection, onImageFiles 
 // Do not silently round-trip VitePress/Vue/custom syntax through a rich editor.
 export function needsSourceMode(body) {
   const withoutCode = body.replace(/```[\s\S]*?```|~~~[\s\S]*?~~~/g,'')
-  return /^\s*:::|<\/?[A-Za-z]|\{\{|^\[\^[^\]]+\]:|^\s*\$\$/m.test(withoutCode)
+  return /^\s*:::|<\/?[A-Za-z]|\{\{|^\[\^[^\]]+\]:|^\s*\$\$|\$[^$\n]+\$/m.test(withoutCode)
 }

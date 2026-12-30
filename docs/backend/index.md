@@ -2,6 +2,10 @@
 title: 后端
 description: Java、Spring、MySQL、Redis、消息队列与微服务。
 isIndex: true
+aside: false
+lastUpdated: false
+prev: false
+next: false
 ---
 
 # 后端
